@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>INDUS Capital Research LLC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="INDUS Capital Research LLC is a multi-member, member-managed LLC focused on quantitative research, AI-driven trade risk management, and data analytics." />
+  <style>
+    :root {
+      --primary: #0b1f33;
+      --accent: #1aa3a3;
+      --light: #f5f7fb;
+      --text: #1f2933;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: white;
+      line-height: 1.6;
+    }
+    header {
+      background: radial-gradient(circle at top left, #1a3555, #050b14);
+      color: white;
+      padding: 24px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header .logo-text {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    header nav a {
+      color: #d7e2ff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    header nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #050b14 0%, #061526 45%, #071a2e 100%);
+      color: white;
+      padding: 80px 7% 70px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+    .hero h2 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #9fb4ff;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      max-width: 540px;
+      color: #d2ddff;
+      margin-bottom: 24px;
+    }
+    .hero .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .hero .tag {
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e6f6ff;
+    }
+    .hero .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #04101d;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #d7e2ff;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 0.95rem;
+      border: 1px solid rgba(210,221,255,0.4);
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .hero-card {
+      background: rgba(4, 10, 22, 0.9);
+      border-radius: 16px;
+      border: 1px solid rgba(88, 154, 255, 0.28);
+      padding: 20px 22px;
+      color: #d7e2ff;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.7);
+    }
+    .hero-card h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9fb4ff;
+      margin-bottom: 10px;
+    }
+    .hero-card .metric-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .hero-card .metric-label {
+      color: #9fb4ff;
+    }
+    .hero-card .metric-value {
+      font-weight: 600;
+    }
+    .hero-card .pill {
+      display: inline-block;
+      margin-top: 8px;
+      margin-right: 6px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(159,180,255,0.6);
+      color: #e3ecff;
+    }
+
+    section {
+      padding: 60px 7%;
+    }
+    section:nth-of-type(even) {
+      background: var(--light);
+    }
+    h2.section-title {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    .section-subtitle {
+      color: #64748b;
+      margin-bottom: 30px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 32px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .pill-small {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(10, 132, 255, 0.08);
+      color: #0b1f33;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+    .card h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 0.92rem;
+      color: #4b5563;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 24px;
+      margin-top: 10px;
+    }
+    .service-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #0b1f33;
+      margin-bottom: 8px;
+    }
+    .service-tech {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 8px;
+    }
+    ul {
+      margin: 8px 0 0 18px;
+      font-size: 0.92rem;
+      color: #4b5563;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 24px;
+      margin-top: 10px;
+    }
+    .member {
+      background: white;
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .member-role-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #0b7285;
+      margin-bottom: 4px;
+    }
+    .member-name {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .member-title {
+      font-size: 0.85rem;
+      color: #4b5563;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .member-bio {
+      font-size: 0.86rem;
+      color: #475569;
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+    .info-item span.label {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    footer {
+      background: #020617;
+      color: #94a3b8;
+      padding: 20px 7% 26px;
+      font-size: 0.85rem;
+    }
+    footer a {
+      color: #e5e7eb;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .team-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      header nav {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .services-grid,
+      .team-grid,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 72px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-text">INDUS Capital Research LLC</div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#team">Team</a>
+    <a href="#firm">The Firm</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h2>Multi‑Member, Member‑Managed LLC</h2>
+    <h1>AI‑Driven Capital & Risk Intelligence</h1>
+    <p>
+      INDUS Capital Research LLC is a Wyoming‑formed, multiple member‑managed limited liability company focused on
+      quantitative research, program and risk management, and data analytics for trade risk management.
+    </p>
+    <div class="tags">
+      <span class="tag">Program &amp; Risk Management</span>
+      <span class="tag">AI Expert Advisors</span>
+      <span class="tag">Python &amp; Quant Models</span>
+    </div>
+    <div class="cta-group">
+      <a href="#contact" class="btn-primary">Connect with INDUS</a>
+      <a href="#services" class="btn-secondary">Explore Capabilities</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h3>Core Focus Areas</h3>
+    <div class="metric-row">
+      <span class="metric-label">Programs &amp; Risk</span>
+      <span class="metric-value">Quantitative &amp; AI‑Driven</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-label">Analytics</span>
+      <span class="metric-value">Signals from Complex Data</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-label">Automation</span>
+      <span class="metric-value">Monitoring &amp; Backtesting</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-label">Structure</span>
+      <span class="metric-value">Multi‑Member Managed</span>
+    </div>
+    <div class="metric-row">
+      <span class="metric-label">Principal Office</span>
+      <span class="metric-value">Sheridan, WY</span>
+    </div>
+    <span class="pill">SciPy</span>
+    <span class="pill">scikit‑learn</span>
+    <span class="pill">Python / Perl</span>
+    <span class="pill">Supervised Learning</span>
+  </div>
+</section>
+
+<section id="services">
+  <h2 class="section-title">Services & Capabilities</h2>
+  <p class="section-subtitle">
+    From automated AI expert advisors to deep data discovery, INDUS designs and implements quantitative frameworks
+    tuned for real‑world trade and risk environments.
+  </p>
+
+  <div class="services-grid">
+    <div class="card">
+      <div class="service-badge">Program & Risk Management</div>
+      <h3>Analytical Modeling & Automation</h3>
+      <p>
+        Design and management of quantitative programs that integrate analytical modeling, automated decision
+        logic, and risk controls across the full trade lifecycle.
+      </p>
+      <ul>
+        <li>Program design for risk‑aware execution</li>
+        <li>Software development for trading workflows</li>
+        <li>Governance and monitoring frameworks</li>
+      </ul>
+      <div class="service-tech">
+        Tech: Python, automation frameworks, event‑driven architectures.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="service-badge">AI Expert Advisors</div>
+      <h3>Supervised Learning for Markets</h3>
+      <p>
+        Building automated “AI Expert Advisors” using supervised learning models for clustering, classification,
+        and regression tailored to market and risk signals.
+      </p>
+      <ul>
+        <li>Feature engineering for trade and risk data</li>
+        <li>Model development & calibration</li>
+        <li>Signal validation and robustness checks</li>
+      </ul>
+      <div class="service-tech">
+        Tech: SciPy, scikit‑learn, Python ML stack.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="service-badge">Valuation & Backtesting</div>
+      <h3>Python/Perl Risk Models</h3>
+      <p>
+        Python‑ and Perl‑based valuation and risk models with systematic backtesting pipelines to assess
+        performance, drawdowns, and scenario behavior over time.
+      </p>
+      <ul>
+        <li>Strategy backtesting and benchmarking</li>
+        <li>Scenario and sensitivity analyses</li>
+        <li>Custom valuation model development</li>
+      </ul>
+      <div class="service-tech">
+        Tech: Python, Perl, historical and synthetic data engines.
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:36px;" class="grid-2">
+    <div class="card">
+      <div class="service-badge">Automation & Monitoring</div>
+      <h3>Unusual Activity Detection</h3>
+      <p>
+        An automation framework for monitoring unusual activity, surfacing anomalies in positions, flows, or
+        risk metrics before they become material issues.
+      </p>
+      <ul>
+        <li>Real‑time rules and anomaly detection</li>
+        <li>Alerting and escalation workflows</li>
+        <li>Dashboards for risk oversight</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="service-badge">Data Analytics</div>
+      <h3>Data Discovery & Visualization</h3>
+      <p>
+        Data analytics, discovery, and visualization using Python to uncover patterns and trends that may not be
+        immediately evident through conventional reporting.
+      </p>
+      <ul>
+        <li>Exploratory data analysis</li>
+        <li>Interactive visualization of trends and drivers</li>
+        <li>Storytelling with data for decision makers</li>
+      </ul>
+      <div class="service-tech">
+        Tech: Python visualization libraries, dashboards, analytics notebooks.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <h2 class="section-title">Member‑Managed Leadership</h2>
+  <p class="section-subtitle">
+    INDUS is a multiple member‑managed LLC where each member brings distinct expertise across engineering, business,
+    healthcare, technology, and education.
+  </p>
+
+  <div class="team-grid">
+    <div class="member">
+      <div class="member-role-tag">Chief Executive Member</div>
+      <div class="member-name">Amit Kak</div>
+      <div class="member-title">Founder & Quantitative Program Lead</div>
+      <p class="member-bio">
+        Amit is a Birla Institute of Technology and Science, Pilani (M.S. in Software Systems)‑trained engineer
+        with experience at Qualcomm and Ericsson, and a track record of running his own consulting firm.
+        As Chief Executive Member of INDUS, he leads strategy, architecture, and quantitative program design.
+        Outside of markets and models, Amit composes music, sings, and plays guitar, bringing both analytical
+        rigor and creative energy to the firm.
+      </p>
+    </div>
+
+    <div class="member">
+      <div class="member-role-tag">Operations Member</div>
+      <div class="member-name">Arsheya Kak</div>
+      <div class="member-title">Operations & Impact Manager</div>
+      <p class="member-bio">
+        Arsheya serves as Operations Manager Member, coordinating execution, processes, and stakeholder
+        communication for INDUS. A King O’Neal Scholar at the University of South Florida and aspiring physician,
+        she combines scientific training with hands‑on patient care experience as a Patient Care Technician at
+        AdventHealth to keep INDUS grounded in real‑world impact.
+      </p>
+    </div>
+
+    <div class="member">
+      <div class="member-role-tag">Strategy & Business Member</div>
+      <div class="member-name">Priyanka Kaul Kak</div>
+      <div class="member-title">Chief Strategy & Culture Architect</div>
+      <p class="member-bio">
+        With two master’s degrees and experience at leading technology firms such as Wipro, Priyanka is the heart
+        of INDUS. As Chief Strategy & Culture Architect, she brings business acumen, delivery discipline, and a
+        human‑centered lens to the firm, shaping both client engagements and the internal culture that powers
+        INDUS.
+      </p>
+    </div>
+
+    <div class="member">
+      <div class="member-role-tag">Innovation Member</div>
+      <div class="member-name">Aayush Kak</div>
+      <div class="member-title">Creative Intelligence & Learning Lead</div>
+      <p class="member-bio">
+        Aayush, an SAT tutor and national award‑winning guitarist, infuses INDUS with creative energy and a
+        relentless learner’s mindset. Taking after his father in music and analysis, he bridges structured
+        reasoning with artistic intuition, helping INDUS think differently about patterns, narratives, and how
+        clients experience insight.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="firm">
+  <h2 class="section-title">The Firm</h2>
+  <p class="section-subtitle">
+    Structured as a multiple member‑managed limited liability company, INDUS is built for collaboration, shared
+    decision‑making, and long‑term alignment.
+  </p>
+
+  <div class="grid-2">
+    <div>
+      <div class="pill-row">
+        <span class="pill-small">Multiple Member‑Managed LLC</span>
+        <span class="pill-small">Quant &amp; AI‑Native</span>
+        <span class="pill-small">Program‑First Approach</span>
+      </div>
+      <p>
+        INDUS Capital Research LLC operates as a multi‑member, member‑managed LLC, meaning that ownership and
+        governance are shared among its members, who are directly involved in shaping the firm’s direction and
+        day‑to‑day decisions.
+      </p>
+      <p style="margin-top:10px;">
+        This structure supports a deeply integrated view of program and risk management, where engineering,
+        analytics, operations, and strategy sit at the same table and inform how models are designed, validated,
+        and deployed.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Firm Snapshot</h3>
+      <div class="info-row">
+        <div class="info-item">
+          <span class="label">Entity Type:&nbsp;</span>Multiple member‑managed limited liability company (LLC)
+        </div>
+        <div class="info-item">
+          <span class="label">Primary Focus:&nbsp;</span>Program & risk management, AI‑enabled quantitative research, and data analytics
+        </div>
+        <div class="info-item">
+          <span class="label">Market:&nbsp;</span>Primarily United States
+        </div>
+        <div class="info-item">
+          <span class="label">Suppliers/Vendors:&nbsp;</span>None currently
+        </div>
+        <div class="info-item">
+          <span class="label">Employees:&nbsp;</span>No employees initially; member‑managed structure
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact & Principal Office</h2>
+  <p class="section-subtitle">
+    For collaboration, inquiries, or to learn more about how INDUS can support your risk and analytics vision,
+    please reach out.
+  </p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Principal Office</h3>
+      <p>
+        INDUS Capital Research LLC<br />
+        30 N Gould St, Ste R<br />
+        Sheridan, WY 82801<br />
+        United States
+      </p>
+      <p style="margin-top:12px;">
+        For initial conversations, please contact us by email with a brief overview of your objectives and any
+        relevant timelines or constraints.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Get in Touch</h3>
+      <p>
+        Email: <em>info@induscapitalresearch.com</em> (example placeholder)<br />
+        Web: <em>www.induscapitalresearch.com</em> (example placeholder)
+      </p>
+      <p style="margin-top:10px; font-size:0.86rem; color:#6b7280;">
+        Please note: INDUS Capital Research LLC provides research and risk analytics services and does not
+        represent investment, legal, or tax advice. Any strategies or models discussed should be evaluated in the
+        context of your own risk policies and regulatory obligations.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    © <span id="year"></span> INDUS Capital Research LLC. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
